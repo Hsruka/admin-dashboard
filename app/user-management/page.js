@@ -13,7 +13,7 @@ export default function UserManagementPage() {
     setLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3000/api/users', {
+      const res = await axios.get('https://waste-sorter-backend-api.onrender.com/api/users', {
         headers: { Authorization: `Bearer ${token}` },
       });
       setUsers(res.data);
@@ -31,7 +31,7 @@ export default function UserManagementPage() {
   const handleRoleChange = async (id, newRole) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.put(`http://localhost:3000/api/users/${id}`,
+      await axios.put(`https://waste-sorter-backend-api.onrender.com/api/users/${id}`,
         { role: newRole },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -45,7 +45,7 @@ export default function UserManagementPage() {
       if (window.confirm('Are you sure you want to delete this user? This cannot be undone.')) {
           try {
               const token = localStorage.getItem('token');
-              await axios.delete(`http://localhost:3000/api/users/${id}`,
+              await axios.delete(`https://waste-sorter-backend-api.onrender.com/api/users/${id}`,
                   { headers: { Authorization: `Bearer ${token}` } }
               );
               fetchUsers(); // Refresh data

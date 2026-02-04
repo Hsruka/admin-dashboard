@@ -54,7 +54,7 @@ export default function WasteDataPage() {
     const fetchData = async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:3000/api/admin/waste/all', {
+        const res = await axios.get('https://waste-sorter-backend-api.onrender.com/api/admin/waste/all', {
           headers: {
             Authorization: `Bearer ${token}`,
           },

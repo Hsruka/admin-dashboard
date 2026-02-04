@@ -17,7 +17,7 @@ export default function DataVerificationPage() {
   const fetchWasteData = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:3000/api/admin/waste/all', {
+      const res = await axios.get('https://waste-sorter-backend-api.onrender.com/api/admin/waste/all', {
         headers: { Authorization: `Bearer ${token}` },
       });
       setRows(res.data);
@@ -39,7 +39,7 @@ export default function DataVerificationPage() {
     try {
       // ส่งคำขอ PUT ไปยัง API ที่เราสร้างไว้
       await axios.put(
-        `http://localhost:3000/api/admin/waste/${newRow.id}`,
+        `https://waste-sorter-backend-api.onrender.com/api/admin/waste/${newRow.id}`,
         { waste_type: newRow.waste_type }, // ส่งเฉพาะข้อมูลที่อัปเดต
         { headers: { Authorization: `Bearer ${token}` } }
       );

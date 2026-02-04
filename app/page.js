@@ -35,7 +35,7 @@ export default function DashboardPage() {
         // 1. ดึงข้อมูลกราฟวงกลม
         const fetchStats = async () => {
             try {
-                const res = await axios.get('http://localhost:3000/api/admin/waste/stats', { headers });
+                const res = await axios.get('https://waste-sorter-backend-api.onrender.com/api/admin/waste/stats', { headers });
                 const labels = res.data.map(item => item.waste_type);
                 const data = res.data.map(item => item.count);
                 
@@ -65,7 +65,7 @@ export default function DashboardPage() {
         // 2. ดึงข้อมูลการ์ดสรุป
         const fetchKpiData = async () => {
             try {
-                const res = await axios.get('http://localhost:3000/api/admin/kpi-stats', { headers });
+                const res = await axios.get('https://waste-sorter-backend-api.onrender.com/api/admin/kpi-stats', { headers });
                 setKpiData(res.data);
             } catch (error) {
                 console.error("Failed to fetch kpi stats", error);
@@ -75,7 +75,7 @@ export default function DashboardPage() {
         // 3. ดึงข้อมูลกราฟแท่ง
         const fetchUserStats = async () => {
             try {
-                const res = await axios.get('http://localhost:3000/api/admin/user/stats', { headers });
+                const res = await axios.get('https://waste-sorter-backend-api.onrender.com/api/admin/user/stats', { headers });
                 const labels = res.data.map(item => item.username);
                 const data = res.data.map(item => item.count);
                 setUserStatsData({
